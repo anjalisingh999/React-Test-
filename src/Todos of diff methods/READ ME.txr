@@ -1,0 +1,127 @@
+1. With Props
+Data is passed manually from parent to child.
+
+App
+ ├── TodoInput   ← receives addTodo as prop
+ └── TodoList    ← receives todos, editTodo, deleteTodo as props
+      └── TodoItem ← receives editTodo and deleteTodo as props
+Example
+<TodoList
+  todos={todos}
+  editTodo={editTodo}
+  deleteTodo={deleteTodo}
+/>
+
+Then inside TodoList.jsx:
+
+<TodoItem
+  todo={todo}
+  editTodo={editTodo}
+  deleteTodo={deleteTodo}
+/>
+
+TodoList does not actually use editTodo or deleteTodo; it only forwards them to TodoItem.
+
+This is called prop drilling.
+__________________________________________________________________________________________________________
+
+2. With Context API
+
+Data is stored in a shared context, and any component can access it directly.
+
+TodoProvider
+ ├── TodoInput   ← gets addTodo directly
+ └── TodoList    ← gets todos directly
+      └── TodoItem ← gets editTodo and deleteTodo directly
+Example
+
+Inside TodoItem.jsx:
+
+const { editTodo, deleteTodo } = useContext(TodoContext);
+
+TodoList no longer needs to receive or forward these functions.
+
+The Core Difference
+Props = Hand Delivery
+
+Each component passes the data to the next one.
+
+App → TodoList → TodoItem
+Context = Shared Storage
+
+Any component can read the data directly.
+
+TodoProvider
+   ↓
+All children can access the same data
+Real-Life Analogy
+Props
+
+A message is handed from:
+
+Grandfather → Father → Son
+
+Even if the father does not need the message, he must pass it along.
+
+Context
+
+The message is placed on a shared notice board, and anyone can read it directly.
+
+Why the Code Looks Similar
+
+Both versions still need:
+
+Components
+Imports and exports
+useState
+Add/Edit/Delete logic
+
+Context API only changes how data is accessed, not the overall application features.
+
+When Props Are Better
+
+Use props when:
+
+The app is small.
+Data is only needed one or two levels down.
+When Context Is Better
+
+Use Context when:
+
+Many components need the same data.
+Data must pass through several intermediate components.
+You want to avoid prop drilling.
+
+Examples:
+
+Authentication (currentUser)
+Theme (darkMode)
+Language settings
+Shopping cart
+Todo lists in larger applications
+Example of the Real Benefit
+
+Suppose the component tree becomes:
+
+App
+ └── Dashboard
+     └── Sidebar
+         └── Menu
+             └── Profile
+
+If Profile needs the current user:
+
+With props: App → Dashboard → Sidebar → Menu → Profile
+With context: Profile reads it directly with useContext()
+
+This is where Context becomes much more useful.
+
+Short Summary
+Feature	Props	Context API
+Data passing	Manual	Automatic shared access
+Prop drilling	Yes	No
+Best for	Small apps	Shared global data
+Intermediate components must forward data	Yes	No
+One-Line Explanation
+
+Props pass data step by step; Context lets any component access shared data directly.

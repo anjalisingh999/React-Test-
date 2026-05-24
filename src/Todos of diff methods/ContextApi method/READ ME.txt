@@ -1,0 +1,33 @@
+Component Tree
+TodoProvider
+└── App
+    ├── TodoInput
+    └── TodoList
+        └── TodoItem
+
+How Context Works
+
+Without Context:
+App → TodoList → TodoItem (Props like editTodo must be passed through every level)
+
+With Context:
+TodoProvider
+   ↓
+Any component can directly access:
+- todos
+- addTodo()
+- editTodo()
+- deleteTodo()
+
+Which Component Uses Context?
+TodoInput.jsx → uses addTodo
+TodoList.jsx → uses todos
+TodoItem.jsx → uses editTodo and deleteTodo
+
+Key Learning
+createContext() creates a global data container.
+Provider shares data with all child components.
+useContext() accesses that shared data directly.
+No prop drilling is needed.
+
+This is the simplest and most practical example to understand how Context API replaces passing props through multiple component levels.

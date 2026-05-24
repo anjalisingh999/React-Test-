@@ -1,0 +1,64 @@
+/* 🌙 Global Dark Theme */
+body {
+  background-color: #121212;
+  color: #ffffff;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* 🔥 Navbar - centered + transparent buttons */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6); /* semi-transparent */
+  backdrop-filter: blur(10px);    /* glass effect */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  padding: 8px 16px;
+  border: 1px solid #ffffff40;
+  border-radius: 20px;
+  color: white;
+  text-decoration: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: #ffffff20;
+  border-color: #00bcd4;
+  color: #00bcd4;
+}
+
+/* 🔥 Products Grid (row-wise) */
+.products-container {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 per row */
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Product Card */
+.product-card {
+  background-color: #1e1e1e;
+  border: 1px solid #333;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.product-card img {
+  border-radius: 8px;
+  margin-top: 10px;
+  width: 100%;
+}

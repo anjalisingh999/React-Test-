@@ -1,0 +1,165 @@
+* {
+  margin: auto;
+  padding: auto;
+  box-sizing: border-box;
+}
+
+.dashboard-page {
+  min-height: 100vh;
+  background: #0f0f0f;
+  font-family: 'Segoe UI', sans-serif;
+  width: 100%;
+}
+
+/* ── Navbar ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: #141414;
+  border-bottom: 1px solid #222;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #e50914;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* ── Profile ── */
+.profile-section {
+  position: relative;
+}
+
+.profile-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e50914;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.profile-circle:hover {
+  opacity: 0.85;
+}
+
+.profile-box {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 200px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-box h3 {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-box p {
+  color: #888;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.profile-box button {
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.profile-box button:hover {
+  background: #c40812;
+}
+
+/* ── Title ── */
+.dashboard-title {
+  color: #ffffff;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 36px 40px 20px 40px;
+  letter-spacing: 0.4px;
+}
+
+/* ── Grid ── */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  padding: 0 40px 60px 40px;
+  width: 100%;
+}
+
+/* ── Card ── */
+.dashboard-card {
+  background: #1a1a1a;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.dashboard-poster {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.dashboard-card-info {
+  padding: 12px;
+}
+
+.dashboard-movie-title {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 6px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dashboard-rating {
+  color: #f5c518;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dashboard-rating::before {
+  content: '⭐ ';
+}

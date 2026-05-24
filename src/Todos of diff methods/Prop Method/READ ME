@@ -1,0 +1,53 @@
+Props Flow
+App
+ ├── TodoInput (receives addTodo)
+ └── TodoList (receives todos, deleteTodo, editTodo)
+       └── TodoItem (receives todo, deleteTodo, editTodo)
+
+State Usage
+App.jsx → stores all todos
+TodoInput.jsx → stores current input text
+TodoItem.jsx → stores edit mode and edited text
+
+Concepts Learned
+useState
+Props
+Lifting State Up
+Adding items
+Editing items
+Deleting items
+.map()
+.filter()
+
+Component Relationship
+1) Grandparent Component
+App.jsx
+a)Top-level component.
+b)Holds the main todos state.
+c)Defines addTodo(), deleteTodo(), and editTodo().
+d)Passes data and functions down to other components.
+___________________________________________________________________________________
+
+2) Child Components of App.jsx
+TodoInput.jsx
+TodoList.jsx
+These are direct children because they are rendered inside App.jsx.
+
+<App>
+  <TodoInput />
+  <TodoList />
+</App>
+___________________________________________________________________________________
+
+3) Grandchild Component
+
+TodoItem.jsx
+
+Rendered inside TodoList.jsx.
+Therefore it is a child of TodoList.jsx.
+Since TodoList.jsx is a child of App.jsx, TodoItem.jsx is a grandchild of App.jsx.
+<App>
+  <TodoList>
+    <TodoItem />
+  </TodoList>
+</App>
